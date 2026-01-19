@@ -38,7 +38,7 @@ return function(tbl)
 		meta.__mode = getmetatable(tbl).__mode
 	end
 	if islocked(tbl) then
-		meta.__metatable = "protected metatable"
+		meta.__metatable = getmetatable(tbl) or "protected metatable"
 	end
 	meta.__index =function (table1, index)
 		return table1[index]
